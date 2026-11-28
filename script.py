@@ -20,7 +20,7 @@ def send_teams(teams_path,sorted_df,i):
     j = 0
     while j < len(target_df2):
        team = target_df2.iloc[j].to_dict() 
-       producer.send('matches', team) 
+       producer.send('matches_raw', team) 
        j += 1
     print("Team sent to Kafka") 
     print("################# game started!! wait 5 seconds #################")
@@ -36,7 +36,7 @@ def send_event(events_path, sorted_df, i):
     while j < len(target_df3):
         event = target_df3.iloc[j].to_dict()
 
-        producer.send('matches', event)
+        producer.send('matches_raw', event)
 
         print("Event sent to Kafka")
 
@@ -52,7 +52,7 @@ def send_info(matches_path):
     i = 0
     while i < len(sorted_df):
         match = sorted_df.iloc[i].to_dict()
-        producer.send('matches', match)
+        producer.send('matches_raw', match)
         print("Match sent to Kafka")
 
         send_teams(teams_path, sorted_df, i)
